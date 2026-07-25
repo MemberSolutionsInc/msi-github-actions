@@ -59,7 +59,7 @@ runs:
 
     - name: Upload to S3
       if: inputs.s3-reports-bucket != ''
-      uses: membersolutionsinc/msi-github-actions/.github/actions/upload-scan-report@main
+      uses: membersolutionsinc/msi-github-actions/.github/actions/upload-scan-report@v1.0.0
       with:
         report-path: semgrep-report.json
         report-type: semgrep

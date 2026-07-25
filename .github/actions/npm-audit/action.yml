@@ -44,7 +44,7 @@ runs:
 
     - name: Upload to S3
       if: always() && inputs.s3-reports-bucket != ''
-      uses: membersolutionsinc/msi-github-actions/.github/actions/upload-scan-report@main
+      uses: membersolutionsinc/msi-github-actions/.github/actions/upload-scan-report@v1.0.0
       with:
         report-path: ${{ inputs.working-directory }}/npm-audit-report.json
         report-type: npm-audit

@@ -22,6 +22,10 @@ inputs:
     description: PAT for authenticating to private NuGet feeds (sets NUGET_TOKEN env var)
     required: false
     default: ''
+  nuget-config-path:
+    description: Path to a NuGet.Config that declares private feed sources (e.g. SolutionItems/NuGet.Config). Required for dotnet restore to find sources outside the default search path; NUGET_TOKEN is resolved via %NUGET_TOKEN% in that file's packageSourceCredentials.
+    required: false
+    default: ''
 
 outputs:
   publish-path:
@@ -32,12 +36,17 @@ runs:
   using: composite
   steps:
     - name: Setup .NET
-      uses: membersolutionsinc/msi-github-actions/.github/actions/setup-dotnet@main
+      uses: membersolutionsinc/msi-github-actions/.github/actions/setup-dotnet@v1.0.0
       with:
         dotnet-version: ${{ inputs.dotnet-version }}
     - name: Restore dependencies
       shell: bash
-      run: dotnet restore ${{ inputs.project-path }}
+      run: |
+        if [ -n "${{ inputs.nuget-config-path }}" ]; then
+          dotnet restore ${{ inputs.project-path }} --configfile "${{ inputs.nuget-config-path }}"
+        else
+          dotnet restore ${{ inputs.project-path }}
+        fi
       env:
         NUGET_TOKEN: ${{ inputs.nuget-token }}
     - name: Build
